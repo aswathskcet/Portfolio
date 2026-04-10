@@ -92,9 +92,7 @@ export default function HealthconnectCaseStudy() {
             </div>
 
             <WideFrame 
-              projectId="healthconnect"
-              screenId="hero_presentation"
-              src={""} 
+              src={imageMap.healthconnect.hero} 
               label="Hero presentation image" 
             />
           </section>
@@ -178,8 +176,6 @@ export default function HealthconnectCaseStudy() {
               ].map((s, idx: number) => (
                 <div key={idx} className="flex flex-col gap-4">
                   <PhoneFrame 
-                    projectId="healthconnect"
-                    screenId={s.id}
                     src={s.src} 
                     label={s.name} 
                     allImages={healthconnectImages}

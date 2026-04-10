@@ -8,7 +8,6 @@ import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { Navbar } from "@/components/ui/Navbar";
 import { Footer } from "@/components/ui/Footer";
 import { BackToTop } from "@/components/ui/BackToTop";
-import ImageManager from "@/components/ImageManager";
 import CustomCursor from "@/components/ui/CustomCursor";
 
 export function ClientLayout({ children }: { children: React.ReactNode }) {
@@ -24,7 +23,6 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
       </main>
       <BackToTop />
       <Footer />
-      <ImageManager />
       <CustomCursor />
       
       <Toast 

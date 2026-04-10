@@ -91,9 +91,7 @@ export default function BudgetFlowCaseStudy() {
             </div>
 
             <WideFrame 
-              projectId="budget-flow"
-              screenId="hero_presentation"
-              src={""} 
+              src={imageMap.budgetFlow.hero} 
               label="Hero presentation image" 
             />
           </section>
@@ -178,8 +176,6 @@ export default function BudgetFlowCaseStudy() {
               ].map((s, idx) => (
                 <div key={idx} className="flex flex-col gap-4">
                   <PhoneFrame 
-                    projectId="budget-flow"
-                    screenId={s.id}
                     src={s.src} 
                     label={s.name} 
                     allImages={budgetFlowImages}

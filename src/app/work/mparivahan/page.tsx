@@ -91,8 +91,6 @@ export default function MParivahanCaseStudy() {
             </div>
 
             <WideFrame 
-              projectId="mparivahan"
-              screenId="hero_presentation"
               src={imageMap.mparivahan.hero} 
               label="Hero presentation image" 
               allImages={mparivahanImages}
@@ -177,8 +175,6 @@ export default function MParivahanCaseStudy() {
                 ].map((s, idx) => (
                   <div key={idx} className="flex flex-col gap-4">
                     <PhoneFrame 
-                      projectId="mparivahan"
-                      screenId={s.id}
                       src={s.src} 
                       label={s.label} 
                       allImages={mparivahanImages}
@@ -193,8 +189,6 @@ export default function MParivahanCaseStudy() {
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6">
                 <div className="md:col-span-1 flex flex-col gap-4">
                   <PhoneFrame 
-                    projectId="mparivahan"
-                    screenId="tamil_home"
                     src={imageMap.mparivahan.tamliHome} 
                     label="Tamil home screen" 
                     allImages={mparivahanImages}
@@ -205,8 +199,6 @@ export default function MParivahanCaseStudy() {
                 </div>
                 <div className="md:col-span-3 flex flex-col gap-4">
                   <WideFrame 
-                    projectId="mparivahan"
-                    screenId="before_after"
                     src={imageMap.mparivahan.beforeAfter} 
                     label="Before / After comparison" 
                     allImages={mparivahanImages}

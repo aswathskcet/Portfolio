@@ -10,6 +10,7 @@ export interface ScreenInfo {
   label: string;
   id?: string;
   span?: number;
+  src?: string;
 }
 
 export interface ProjectCardProps {
@@ -32,23 +33,12 @@ const colorThemes = {
   teal: { bg: "bg-[#00695C]", text: "text-[#00695C]" },
 };
 
-function ProjectScreen({ projectId, screen }: { projectId: string; screen: ScreenInfo }) {
-  const [image, setImage] = useState<string | null>(null);
+function ProjectScreen({ screen }: { screen: ScreenInfo }) {
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const screenId = screen.id || screen.label.toLowerCase().replace(/[^a-z0-9]/g, "_");
-    const storageKey = `portfolio_img_${projectId}_${screenId}`;
-    const saved = localStorage.getItem(storageKey);
-    if (saved) setImage(saved);
-
-    const handleStorage = () => {
-      const updated = localStorage.getItem(storageKey);
-      setImage(updated);
-    };
-
-    window.addEventListener("storage", handleStorage);
-    return () => window.removeEventListener("storage", handleStorage);
-  }, [projectId, screen]);
+    setMounted(true);
+  }, []);
 
   return (
     <motion.div 
@@ -60,9 +50,10 @@ function ProjectScreen({ projectId, screen }: { projectId: string; screen: Scree
       className={cn("flex flex-col gap-3", screen.span ? `col-span-${screen.span}` : "col-span-1")}
     >
       <div className={cn("w-full bg-surface border border-border rounded-xl shadow-sm overflow-hidden relative group/img", screen.span === 2 ? "aspect-[19/19]" : "aspect-[9/19]")}>
-         {image ? (
+         {mounted && screen.src ? (
+            /* eslint-disable-next-line @next/next/no-img-element */
             <img 
-              src={image} 
+              src={screen.src} 
               alt={screen.label} 
               className="w-full h-full object-cover object-top" 
             />
@@ -146,7 +137,7 @@ export function ProjectCard({
       >
         <div className="grid grid-cols-4 gap-6 w-full">
           {screensRow1.map((screen, i) => (
-            <ProjectScreen key={i} projectId={projectId} screen={screen} />
+            <ProjectScreen key={i} screen={screen} />
           ))}
         </div>
       </div>

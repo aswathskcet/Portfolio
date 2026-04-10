@@ -1,5 +1,6 @@
 import { PageTransition } from "@/components/ui/PageTransition";
 import { ProjectCard } from "@/components/ui/ProjectCard";
+import { imageMap } from "@/imageMap";
 
 export default function Work() {
   return (
@@ -18,14 +19,10 @@ export default function Work() {
             href="/work/mparivahan" 
             colorName="navy"
             screensRow1={[
-              { label: "Home dashboard" },
-              { label: "Digital DL card" },
-              { label: "RC & compliance" },
-              { label: "My challans" }
-            ]}
-            screensRow2={[
-              { label: "Tamil localisation" },
-              { label: "Before/after", span: 2 }
+              { label: "Home dashboard",   src: imageMap.mparivahan.home },
+              { label: "Digital DL card",  src: imageMap.mparivahan.dlCard },
+              { label: "RC & compliance",  src: imageMap.mparivahan.rcDetails },
+              { label: "My challans",      src: imageMap.mparivahan.challans },
             ]}
             meta="UX Researcher + UI Designer · 8 weeks · Figma · FigJam · Maze"
           />
@@ -40,15 +37,10 @@ export default function Work() {
             href="/work/budget-flow" 
             colorName="green"
             screensRow1={[
-              { label: "Home dashboard" },
-              { label: "Goal detail" },
-              { label: "Weekly wrap" },
-              { label: "Add expense" }
-            ]}
-            screensRow2={[
-              { label: "Income select" },
-              { label: "Empty state" },
-              { label: "Insights" }
+              { label: "Home dashboard", src: imageMap.budgetFlow.home },
+              { label: "Goal detail",    src: imageMap.budgetFlow.goalDetail },
+              { label: "Weekly wrap",    src: imageMap.budgetFlow.weeklyWrap },
+              { label: "Add expense",    src: imageMap.budgetFlow.addExpense },
             ]}
             meta="Product Designer · 10 weeks · Figma · Notion"
           />
@@ -63,15 +55,10 @@ export default function Work() {
             href="/work/healthconnect" 
             colorName="teal"
             screensRow1={[
-              { label: "Home" },
-              { label: "Doctor search" },
-              { label: "Doctor profile" },
-              { label: "Booking confirmed" }
-            ]}
-            screensRow2={[
-              { label: "Profile Tamil" },
-              { label: "Booking Tamil" },
-              { label: "Live token status" }
+              { label: "Home",              src: imageMap.healthconnect.home },
+              { label: "Doctor search",     src: imageMap.healthconnect.searchResults },
+              { label: "Doctor profile",    src: imageMap.healthconnect.doctorProfileEn },
+              { label: "Booking confirmed", src: imageMap.healthconnect.bookingConfirmedEn },
             ]}
             meta="Sole UX/UI Designer · 10 weeks · Figma · Principle"
           />

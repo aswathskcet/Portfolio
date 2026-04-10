@@ -4,7 +4,7 @@ export const SITE_META = {
   location: "Coimbatore, Tamil Nadu",
   email: "aswath2847@gmail.com",
   github: "https://github.com/aswathskcet",
-  linkedin: "https://linkedin.com",
+  linkedin: "https://www.linkedin.com/in/aswath-k-8b4467276",
   domain: "https://aswath.vercel.app", 
 }
 
@@ -15,7 +15,7 @@ export const HOME_DATA = {
   heroSubheading: "I'm a UI/UX designer with a frontend background, focused on creating accessible, human-centred digital experiences for Indian users. I design with empathy — always starting with research before pixels.",
   stats: [
     { value: "3", label: "Case Studies" },
-    { value: "38", label: "Screens Designed" },
+    { value: "19", label: "Screens Designed" },
     { value: "2", label: "Languages" }
   ]
 }
