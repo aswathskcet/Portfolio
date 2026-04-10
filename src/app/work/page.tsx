@@ -1,0 +1,82 @@
+import { PageTransition } from "@/components/ui/PageTransition";
+import { ProjectCard } from "@/components/ui/ProjectCard";
+
+export default function Work() {
+  return (
+    <PageTransition>
+      <div className="py-16 md:py-24 w-full">
+        <h1 className="text-6xl md:text-8xl font-serif text-ink tracking-tight mb-8">Selected<br/><span className="text-ink-tertiary">Work</span></h1>
+        
+        <div className="flex flex-col gap-16 mt-20 max-w-5xl mx-auto w-full">
+          <ProjectCard 
+            index={0}
+            projectId="mparivahan"
+            title="mParivahan Redesign" 
+            description="A complete UX/UI overhaul of India's national transport app, focusing on accessibility, clear information architecture, and multi-lingual support."
+            tags={["Government UX", "Redesign", "Accessibility", "Tamil Localisation", "Figma", "8 weeks"]}
+            process={["Heuristic Audit", "User Interviews", "Define Flows", "Wireframes", "Hi-fi UI", "Test + Iterate"]}
+            href="/work/mparivahan" 
+            colorName="navy"
+            screensRow1={[
+              { label: "Home dashboard" },
+              { label: "Digital DL card" },
+              { label: "RC & compliance" },
+              { label: "My challans" }
+            ]}
+            screensRow2={[
+              { label: "Tamil localisation" },
+              { label: "Before/after", span: 2 }
+            ]}
+            meta="UX Researcher + UI Designer · 8 weeks · Figma · FigJam · Maze"
+          />
+
+          <ProjectCard 
+            index={1}
+            projectId="budget-flow"
+            title="Budget Flow" 
+            description="A conceptual mobile app aimed at younger demographics to gamify and simplify personal finance and budget tracking."
+            tags={["Mobile App", "FinTech", "Emotional Design", "India-first", "Figma", "10 weeks"]}
+            process={["Survey · 20 users", "Interviews", "Affinity Map", "Lo-fi Sketches", "Hi-fi UI", "Test + Iterate"]}
+            href="/work/budget-flow" 
+            colorName="green"
+            screensRow1={[
+              { label: "Home dashboard" },
+              { label: "Goal detail" },
+              { label: "Weekly wrap" },
+              { label: "Add expense" }
+            ]}
+            screensRow2={[
+              { label: "Income select" },
+              { label: "Empty state" },
+              { label: "Insights" }
+            ]}
+            meta="Product Designer · 10 weeks · Figma · Notion"
+          />
+
+          <ProjectCard 
+            index={2}
+            projectId="healthconnect"
+            title="Healthconnect" 
+            description="An accessible telehealth and booking platform designed in partnership with PSG Hospital, optimized for elderly rural patients."
+            tags={["Healthcare UX", "Accessibility", "Tamil Localisation", "PSG Hospital", "Figma", "10 weeks"]}
+            process={["Competitor Audit", "Field Observation", "Interviews", "Personas + Flows", "Hi-fi UI", "Accessibility Test"]}
+            href="/work/healthconnect" 
+            colorName="teal"
+            screensRow1={[
+              { label: "Home" },
+              { label: "Doctor search" },
+              { label: "Doctor profile" },
+              { label: "Booking confirmed" }
+            ]}
+            screensRow2={[
+              { label: "Profile Tamil" },
+              { label: "Booking Tamil" },
+              { label: "Live token status" }
+            ]}
+            meta="Sole UX/UI Designer · 10 weeks · Figma · Principle"
+          />
+        </div>
+      </div>
+    </PageTransition>
+  );
+}
