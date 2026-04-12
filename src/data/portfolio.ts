@@ -4,15 +4,13 @@ export const SITE_META = {
   location: "Coimbatore, Tamil Nadu",
   email: "aswath2847@gmail.com",
   github: "https://github.com/aswathskcet",
-  linkedin: "https://www.linkedin.com/in/aswath-k-8b4467276",
+  linkedin: "https://www.linkedin.com/in/aswath-k-816400358/",
   domain: "https://aswath.vercel.app", 
 }
 
 export const HOME_DATA = {
-  heroHeadingLight: "Designing for",
-  heroHeadingItalic: "real",
-  heroHeadingDark: "people, real problems.",
-  heroSubheading: "I'm a UI/UX designer with a frontend background, focused on creating accessible, human-centred digital experiences for Indian users. I design with empathy — always starting with research before pixels.",
+  heroHeadingLight: "Designing for real people, real problems",
+  heroSubheading: "I&apos;m a UI/UX designer with a frontend background, focused on creating accessible, human-centred digital experiences for Indian users. I design with empathy — always starting with research before pixels.",
   stats: [
     { value: "3", label: "Case Studies" },
     { value: "19", label: "Screens Designed" },
@@ -28,8 +26,8 @@ export const ABOUT_DATA = {
     "I'm particularly passionate about accessibility and Tamil language design — two areas consistently underserved in Indian product design. Open to internships and junior UX/UI roles."
   ],
   education: [
-    { title: "B.E Computer Science and Design", school: "Sri Krishna College of Engineering and Technology", timeline: "2022 - 2026", details: "CGPA: 8.4" },
-    { title: "Higher Secondary (Computer Science)", school: "St. Jude's Public School", timeline: "2020 - 2022", details: "92%" }
+    { title: "B.E Computer Science and Design", College: "Sri Krishna College of Engineering and Technology", timeline: "2023 - 2026", details: "CGPA: 6.5" },
+    { title: "Diploma (Computer Science)", College: "P.A Polythenic College", timeline: "2020 - 2023", details: "80%" }
   ],
   certifications: [
     { text: "TCS iON Career Edge - Young Professional" },
@@ -71,21 +69,21 @@ export const CASE_STUDIES = [
     ],
     personas: [
       {
-        name: "Murugan, 45",
-        role: "Auto Driver, Coimbatore",
+        name: "Gautam, 22",
+        role: "Student, Coimbatore",
         context: "Low digital literacy, speaks only Tamil",
         frustration: "Needs to show DL to traffic police quickly without panic"
       },
       {
-        name: "Priya, 28",
+        name: "Midhun, 23",
         role: "IT Employee, Chennai",
         context: "High digital literacy, busy lifestyle",
         frustration: "Keeps forgetting insurance renewal dates and emission test checks"
       }
     ],
     iterations: [
-      { prob: "Users couldn't find DL quickly", fix: "Moved digital DL to a persistent 'wallet' tab on the bottom nav" },
-      { prob: "Challan terminology varied across states", fix: "Standardized to 'Traffic Fines' with clear visual hierarchy" },
+      { prob: "Users couldn&apos;t find DL quickly", fix: "Moved digital DL to a persistent &apos;wallet&apos; tab on the bottom nav" },
+      { prob: "Challan terminology varied across states", fix: "Standardized to &apos;Traffic Fines&apos; with clear visual hierarchy" },
       { prob: "Tamil translation was too formal", fix: "Used conversational spoken Tamil phrasing for better comprehension" }
     ],
     outcomes: [
@@ -119,7 +117,7 @@ export const CASE_STUDIES = [
       { label: "Insights", id: "insights" }
     ],
     quote: {
-      text: "By the 25th I'm already asking friends to lend me ₹200. I don't even know where it went.",
+      text: "By the 25th I&apos;m already asking friends to lend me ₹200. I don&apos;t even know where it went.",
       author: "Survey respondent, 22, college student"
     },
     insights: [
@@ -131,21 +129,21 @@ export const CASE_STUDIES = [
     ],
     personas: [
       {
-        name: "Aravind, 22",
+        name: "Sibi, 22",
         role: "Final year student, SKCET Coimbatore",
         context: "₹8,000/mo + freelance",
         frustration: "MacBook ₹75,000 in 8 months"
       },
       {
-        name: "Sneha, 26",
+        name: "Sanjay, 22",
         role: "Junior developer, OMR Chennai",
         context: "₹32,000/mo (Sends ₹5,000 home monthly)",
         frustration: "Emergency fund + Goa trip"
       }
     ],
     iterations: [
-      { prob: "Goal ring confusion", fix: "Added ₹ amount + '24.5% Complete' badge inside ring" },
-      { prob: "'Other' category felt wrong", fix: "Added dedicated 'Family' category — most appreciated feature" },
+      { prob: "Goal ring confusion", fix: "Added ₹ amount + &apos;24.5% Complete&apos; badge inside ring" },
+      { prob: "&apos;Other&apos; category felt wrong", fix: "Added dedicated &apos;Family&apos; category — most appreciated feature" },
       { prob: "Weekly wrap too much data", fix: "Reduced to 3 insights maximum" }
     ],
     outcomes: [
@@ -191,7 +189,7 @@ export const CASE_STUDIES = [
     ],
     personas: [
       {
-        name: "Deepa, 29",
+        name: "Surya, 22",
         role: "Marketing executive, Adyar",
         context: "Books for herself and her 58-year-old mother",
         frustration: "PSG Hospital preferred"
@@ -205,8 +203,8 @@ export const CASE_STUDIES = [
     ],
     iterations: [
       { prob: "Fee not visible in search", fix: "Added fee to every doctor search result card" },
-      { prob: "Can't find 'book again'", fix: "Added Recent doctors to home + Book Again CTA on profile" },
-      { prob: "Health data anxiety", fix: "Added inline privacy note 'only shared with your doctor'" }
+      { prob: "Can&apos;t find &apos;book again&apos;", fix: "Added Recent doctors to home + Book Again CTA on profile" },
+      { prob: "Health data anxiety", fix: "Added inline privacy note &apos;only shared with your doctor&apos;" }
     ],
     outcomes: [
       { stat: "5/5", desc: "Patients booked in under 2 mins" },

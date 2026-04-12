@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+// Use native <img> to avoid Next/Image behavior during dev
 
 export interface ScreenInfo {
   label: string;
@@ -34,12 +35,7 @@ const colorThemes = {
 };
 
 function ProjectScreen({ screen }: { screen: ScreenInfo }) {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
+  const safeSrc = screen.src && screen.src.trim() !== "" ? encodeURI(screen.src) : undefined;
   return (
     <motion.div 
       variants={{
@@ -50,16 +46,16 @@ function ProjectScreen({ screen }: { screen: ScreenInfo }) {
       className={cn("flex flex-col gap-3", screen.span ? `col-span-${screen.span}` : "col-span-1")}
     >
       <div className={cn("w-full bg-surface border border-border rounded-xl shadow-sm overflow-hidden relative group/img", screen.span === 2 ? "aspect-[19/19]" : "aspect-[9/19]")}>
-         {mounted && screen.src ? (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img 
-              src={screen.src} 
-              alt={screen.label} 
-              className="w-full h-full object-cover object-top" 
-            />
-         ) : (
-            <div className="w-full h-full opacity-40" style={{ backgroundColor: 'var(--placeholder)' }} />
-         )}
+        {safeSrc ? (
+          <img
+            src={safeSrc}
+            alt={screen.label}
+            loading="eager"
+            className="w-full h-full object-cover object-top"
+          />
+        ) : (
+          <div className="w-full h-full opacity-40" style={{ backgroundColor: 'var(--placeholder)' }} />
+        )}
       </div>
       <span className="text-[10px] text-center font-bold uppercase tracking-wider text-ink-tertiary">{screen.label}</span>
     </motion.div>
@@ -67,7 +63,6 @@ function ProjectScreen({ screen }: { screen: ScreenInfo }) {
 }
 
 export function ProjectCard({ 
-  projectId,
   index, 
   title, 
   description, 

@@ -1,7 +1,8 @@
 import { PageTransition } from "@/components/ui/PageTransition";
+import ImagePreloader from "@/components/ui/ImagePreloader";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { PhoneFrame, WideFrame } from "@/components/ui/PhoneFrame";
+import { PhoneFrame } from "@/components/ui/PhoneFrame";
 import { imageMap } from "@/imageMap";
 import { AnimateOnScroll, AnimateStat } from "@/components/ui/AnimateOnScroll";
 import { CASE_STUDIES, SITE_META } from "@/data/portfolio";
@@ -38,10 +39,13 @@ export default function BudgetFlowCaseStudy() {
     { src: imageMap.budgetFlow.emptyState, name: "Empty State Onboarding" },
   ];
 
+  
+
   return (
-    <PageTransition>
+    <PageTransition className="">
       <ReadingProgressBar color={study.colorHex} />
       <StickySectionLabel sections={sections} />
+      <ImagePreloader images={budgetFlowImages.map((i) => i.src)} />
       
       <div className="flex flex-col lg:flex-row gap-12 lg:gap-24 relative w-full pt-8 pb-32">
         
@@ -90,10 +94,7 @@ export default function BudgetFlowCaseStudy() {
               <ReadingTimeBadge time="6 min read" date="Last updated March 2025" />
             </div>
 
-            <WideFrame 
-              src={imageMap.budgetFlow.hero} 
-              label="Hero presentation image" 
-            />
+            {/* hero presentation image removed */}
           </section>
 
           {/* 1. OVERVIEW QUOTE */}

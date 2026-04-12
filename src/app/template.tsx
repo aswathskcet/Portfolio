@@ -5,7 +5,7 @@ import { ReactNode } from "react";
 
 export default function Template({ children }: { children: ReactNode }) {
   return (
-    <AnimatePresence mode="wait" initial={false}>
+    <AnimatePresence initial={false}>
       {children}
     </AnimatePresence>
   );

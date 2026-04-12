@@ -25,7 +25,7 @@ const LinkedinIcon = ({ className }: { className?: string }) => (
 
 export default function About() {
   return (
-    <PageTransition>
+    <PageTransition className="">
       <div className="py-16 md:py-24 max-w-6xl mx-auto w-full">
         <h1 className="text-5xl md:text-7xl font-serif text-ink tracking-tight mb-16 max-w-3xl">
           {ABOUT_DATA.heading}
@@ -49,7 +49,7 @@ export default function About() {
                 {ABOUT_DATA.education.map((edu, idx) => (
                   <div key={idx} className="bg-surface border border-border p-6 rounded-2xl hover:shadow-sm transition-shadow">
                     <h4 className="font-semibold text-ink text-base">{edu.title}</h4>
-                    <p className="text-ink-secondary mt-1 text-sm">{edu.school}</p>
+                    <p className="text-ink-secondary mt-1 text-sm">{edu.College}</p>
                     <div className="flex items-center gap-2 mt-4 text-xs font-medium text-ink-tertiary">
                       <span>{edu.timeline}</span>
                       <span>&bull;</span>
@@ -93,7 +93,7 @@ export default function About() {
               <p className="text-surface/70 text-sm font-medium mb-10">Open to internships & junior UX/UI roles · 2026</p>
               
               <div className="flex flex-col gap-1">
-                <a href={`mailto:${SITE_META.email}`} className="group flex flex-col sm:flex-row sm:items-center justify-between py-4 border-b border-surface/10 last:border-0 hover:border-surface/30 transition-colors">
+                <a href="https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox?compose=new" target="_blank" rel="noopener noreferrer" className="group flex flex-col sm:flex-row sm:items-center justify-between py-4 border-b border-surface/10 last:border-0 hover:border-surface/30 transition-colors">
                   <div className="flex items-center gap-4 mb-2 sm:mb-0 text-surface/80">
                     <Mail className="w-5 h-5" />
                     <span className="font-medium">Email</span>

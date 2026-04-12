@@ -60,9 +60,14 @@ export function Footer() {
         <div className="flex flex-col gap-8">
           <h3 className="text-[10px] font-bold uppercase tracking-[0.25em] text-white/40">Contact</h3>
           <div className="flex flex-col gap-5">
-            <a href={`mailto:${SITE_META.email}`} className="text-[13px] text-white/50 hover:text-white transition-colors flex items-center gap-3 group">
+            <a 
+              href="https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox?compose=new" 
+              target="_blank" 
+              rel="noreferrer" 
+              className="text-[13px] text-white/50 hover:text-white transition-colors flex items-center gap-3 group"
+            >
               <Mail className="w-3.5 h-3.5 text-white/30 group-hover:text-white transition-colors" />
-              {SITE_META.email}
+              aswath2847@gmail.com
             </a>
             <a href="tel:+918523964648" className="text-[13px] text-white/50 hover:text-white transition-colors flex items-center gap-3 group">
               <Phone className="w-3.5 h-3.5 text-white/30 group-hover:text-white transition-colors" />
@@ -73,11 +78,11 @@ export function Footer() {
                 <ExternalLink className="w-3.5 h-3.5 text-white/30 group-hover:text-white transition-colors" />
                 GitHub
               </a>
-              <a href="#" target="_blank" rel="noreferrer" className="text-[13px] text-white/50 hover:text-white transition-colors flex items-center gap-2 group">
+              <a href={SITE_META.linkedin} target="_blank" rel="noreferrer" className="text-[13px] text-white/50 hover:text-white transition-colors flex items-center gap-2 group">
                 <ExternalLink className="w-3.5 h-3.5 text-white/30 group-hover:text-white transition-colors" />
                 LinkedIn
               </a>
-              <a href="#" target="_blank" rel="noreferrer" className="text-[13px] text-white/50 hover:text-white transition-colors flex items-center gap-2 group">
+              <a href="https://www.behance.net/aswathk3/projects" target="_blank" rel="noreferrer" className="text-[13px] text-white/50 hover:text-white transition-colors flex items-center gap-2 group">
                 <ExternalLink className="w-3.5 h-3.5 text-white/30 group-hover:text-white transition-colors" />
                 Behance
               </a>

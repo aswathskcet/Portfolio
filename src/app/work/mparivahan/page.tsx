@@ -39,7 +39,7 @@ export default function MParivahanCaseStudy() {
   ];
 
   return (
-    <PageTransition>
+    <PageTransition className="">
       <ReadingProgressBar color={study.colorHex} />
       <StickySectionLabel sections={sections} />
 
@@ -90,11 +90,7 @@ export default function MParivahanCaseStudy() {
               <ReadingTimeBadge time="10 min read" date="Updated March 2025" />
             </div>
 
-            <WideFrame 
-              src={imageMap.mparivahan.hero} 
-              label="Hero presentation image" 
-              allImages={mparivahanImages}
-            />
+            {/* hero presentation image removed */}
           </section>
 
           {/* 1. OVERVIEW QUOTE */}

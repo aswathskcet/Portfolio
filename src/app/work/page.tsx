@@ -4,7 +4,7 @@ import { imageMap } from "@/imageMap";
 
 export default function Work() {
   return (
-    <PageTransition>
+    <PageTransition className="">
       <div className="py-16 md:py-24 w-full">
         <h1 className="text-6xl md:text-8xl font-serif text-ink tracking-tight mb-8">Selected<br/><span className="text-ink-tertiary">Work</span></h1>
         

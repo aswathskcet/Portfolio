@@ -23,6 +23,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_META.domain),
   title: `${SITE_META.name} — ${SITE_META.role} · ${SITE_META.location.split(',')[0]}`,
   description: "UI/UX designer focused on accessible, human-centred digital experiences for Indian users. 3 case studies: mParivahan redesign, Budget Flow finance app, Healthconnect healthcare app.",
+  icons: {
+    icon: "/favicon.ico",
+  },
   openGraph: {
     title: `${SITE_META.name} — ${SITE_META.role}`,
     description: "UI/UX designer focused on accessible, human-centred digital experiences for Indian users.",

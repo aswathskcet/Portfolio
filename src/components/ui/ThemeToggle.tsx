@@ -9,13 +9,12 @@ export function ThemeToggle() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
     const savedTheme = localStorage.getItem("portfolio_theme") as "light" | "dark" | null;
     const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     const initialTheme = savedTheme || systemTheme;
-    
     setTheme(initialTheme);
     document.documentElement.setAttribute("data-theme", initialTheme);
+    setMounted(true);
   }, []);
 
   const toggleTheme = () => {
@@ -23,13 +22,14 @@ export function ThemeToggle() {
     setTheme(newTheme);
     document.documentElement.setAttribute("data-theme", newTheme);
     localStorage.setItem("portfolio_theme", newTheme);
-    
-    // Dispatch custom event for parts of the app that don't react to data-theme change
     window.dispatchEvent(new Event("theme-change"));
   };
 
-  // Avoid hydration mismatch
-  if (!mounted) return <div className="w-9 h-9" />;
+  if (!mounted) {
+    return (
+      <div className="w-9 h-9 rounded-full bg-surface border border-border" />
+    );
+  }
 
   return (
     <button
@@ -44,10 +44,10 @@ export function ThemeToggle() {
             initial={{ scale: 0, rotate: 90, opacity: 0 }}
             animate={{ scale: 1, rotate: 0, opacity: 1 }}
             exit={{ scale: 0, rotate: -90, opacity: 0 }}
-            transition={{ duration: 0.4, ease: "circOut" }}
+            transition={{ duration: 0.3, ease: "circOut" }}
             className="flex items-center justify-center"
           >
-            <Moon className="w-4 h-4 fill-transparent transition-all group-hover:fill-current" />
+            <Moon className="w-4 h-4" />
           </motion.div>
         ) : (
           <motion.div
@@ -55,10 +55,10 @@ export function ThemeToggle() {
             initial={{ scale: 0, rotate: 90, opacity: 0 }}
             animate={{ scale: 1, rotate: 0, opacity: 1 }}
             exit={{ scale: 0, rotate: -90, opacity: 0 }}
-            transition={{ duration: 0.4, ease: "circOut" }}
+            transition={{ duration: 0.3, ease: "circOut" }}
             className="flex items-center justify-center"
           >
-            <Sun className="w-4 h-4 text-[#F59E0B] fill-[#F59E0B]/20" />
+            <Sun className="w-4 h-4 text-amber-500" />
           </motion.div>
         )}
       </AnimatePresence>

@@ -6,6 +6,7 @@ import DesignerBanner from "@/components/DesignerBanner";
 import ProcessMarquee from "@/components/ProcessMarquee";
 import { motion, Variants } from "framer-motion";
 import { HOME_DATA, CASE_STUDIES, SITE_META } from "@/data/portfolio";
+import { imageMap } from "@/imageMap";
 
 const STAGGER_CHILD_VARIANTS: Variants = {
   hidden: { opacity: 0, y: 20 },
@@ -16,15 +17,61 @@ import { Magnetic } from "@/components/ui/Magnetic";
 import { AvailabilityBanner } from "@/components/ui/AvailabilityBanner";
 
 export default function Home() {
+  // Inject `src` into case study screens using `imageMap` so ProjectCard gets images
+  const studiesWithImages = CASE_STUDIES.map((study) => {
+    const mapId = (id?: string) => {
+      if (!id) return undefined;
+      // common special cases
+      const specials: Record<string, string> = {
+        home_dashboard: "home",
+        home_screen: "home",
+        dl_card: "dlCard",
+        tamil_home: "tamliHome",
+        rc_details: "rcDetails",
+        before_after: "beforeAfter",
+        search_results: "searchResults",
+        doctor_profile_en: "doctorProfileEn",
+        booking_confirmed_en: "bookingConfirmedEn",
+        doctor_profile_tamil: "doctorProfileTamil",
+        booking_confirmed_tamil: "bookingConfirmedTamil",
+        live_status: "liveStatus",
+        goal_detail: "goalDetail",
+        weekly_wrap: "weeklyWrap",
+        income_select: "incomeSelect",
+        add_expense: "addExpense",
+        empty_state: "emptyState",
+        insights: "insights",
+      };
+
+      if (specials[id]) return specials[id];
+
+      // fallback: convert snake_case to camelCase
+      return id.replace(/_([a-z])/g, (_, ch) => ch.toUpperCase());
+    };
+
+    const getSrc = (screenId?: string) => {
+      const key = mapId(screenId);
+      if (!key) return undefined;
+      const studyKey = study.id.replace(/-([a-z])/g, (_: string, c: string) => c.toUpperCase());
+      const val = (imageMap as Record<string, Record<string, string>>)[studyKey]?.[key];
+      return val && val.length > 0 ? val : undefined;
+    };
+
+    return {
+      ...study,
+      screensRow1: study.screensRow1.map((s) => ({ ...s, src: getSrc(s.id) })),
+      screensRow2: study.screensRow2 ? study.screensRow2.map((s) => ({ ...s, src: getSrc(s.id) })) : undefined,
+    };
+  });
   return (
-    <PageTransition>
+    <PageTransition className="">
       <section className="min-h-[85vh] flex flex-col justify-center relative pt-12 pb-24">
         {/* Card Banner Container */}
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="relative -mx-6 md:-mx-12 lg:-mx-24 overflow-hidden border-y border-border shadow-md bg-surface/40 backdrop-blur-xl px-[clamp(24px,5vw,80px)] py-16 md:py-24"
+          className="relative -mx-4 md:-mx-8 lg:-mx-12 overflow-hidden border-y border-border shadow-md bg-surface/40 backdrop-blur-xl px-[clamp(20px,5vw,60px)] py-16 md:py-24"
         >
           {/* Internal Mesh Glow Decoration */}
           <div className="absolute inset-0 -z-10 pointer-events-none opacity-40">
@@ -33,8 +80,8 @@ export default function Home() {
           </div>
 
           <motion.div 
-            className="max-w-4xl relative z-10"
-            initial="hidden"
+            className="max-w-3xl relative z-10"
+            initial={false}
             animate="show"
             variants={{
               hidden: {},
@@ -48,25 +95,32 @@ export default function Home() {
             {/* Eyebrow */}
             <motion.div variants={STAGGER_CHILD_VARIANTS} className="flex items-center gap-4 mb-10">
               <div className="w-10 h-[1px] bg-accent" />
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-accent">
+              <span className="text-sm font-bold uppercase tracking-[0.2em] text-accent">
                 {SITE_META.role} · {SITE_META.location}
               </span>
             </motion.div>
 
             {/* Heading */}
-            <motion.h1 
+            <motion.h1
               variants={STAGGER_CHILD_VARIANTS}
-              className="text-[clamp(42px,9vw,92px)] font-serif text-ink leading-[1] tracking-tight mb-8 text-balance"
+              className="text-[clamp(36px,8vw,72px)] font-serif text-ink leading-[1.1] tracking-tight mb-8 whitespace-nowrap"
             >
-              {HOME_DATA.heroHeadingLight} <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4, duration: 0.5 }} className="italic text-accent">{HOME_DATA.heroHeadingItalic}</motion.span> {HOME_DATA.heroHeadingDark}
+             Designing for{" "}
+            <span className="italic text-accent font-semibold">
+               real people
+             </span>
+              ,{" "}
+             <span className="font-sans font-bold bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
+               real problems
+             </span>.
             </motion.h1>
 
             {/* Subheading */}
-            <motion.p 
+            <motion.p
               variants={STAGGER_CHILD_VARIANTS}
-              className="text-lg md:text-xl font-sans text-ink-secondary max-w-2xl leading-relaxed mb-12"
+              className="text-lg md:text-xl font-sans text-ink-secondary max-w-3xl leading-relaxed mb-12"
             >
-              {HOME_DATA.heroSubheading}
+             I&apos;m a UI/UX designer with a frontend background, focused on creating accessible, human-centred digital experiences for Indian users. I design with empathy — always starting with research before pixels.
             </motion.p>
 
             {/* CTA Buttons */}
@@ -95,7 +149,7 @@ export default function Home() {
       </section>
 
       {/* Designer Identity Banner */}
-      <div className="-mx-6 md:-mx-12 lg:-mx-24">
+      <div className="-mx-4 md:-mx-8 lg:-mx-12">
         <DesignerBanner />
         <ProcessMarquee />
       </div>
@@ -115,8 +169,8 @@ export default function Home() {
         </div>
         
         {/* CASE STUDY CARDS */}
-        <div className="flex flex-col gap-8 w-full max-w-5xl mx-auto">
-          {CASE_STUDIES.map((study, idx) => (
+        <div className="flex flex-col gap-8 w-auto max-w-5xl mx-auto">
+          {studiesWithImages.map((study, idx) => (
             <ProjectCard 
               key={study.id}
               projectId={study.id}

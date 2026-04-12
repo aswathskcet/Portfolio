@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+// Using native <img> for reliable local asset loading
 import { ReactNode } from "react";
 import { useZoom } from "@/components/providers/ZoomProvider";
 import { Maximize2 } from "lucide-react";
@@ -24,6 +25,8 @@ export function PhoneFrame({ src, label, className, style, allImages = [] }: Fra
     }
   };
 
+  const safeSrc = src && src.trim() !== "" ? encodeURI(src) : undefined;
+
   return (
     <div 
       className={cn(
@@ -45,14 +48,16 @@ export function PhoneFrame({ src, label, className, style, allImages = [] }: Fra
         )}
         onClick={handleZoom}
       >
-        {src ? (
+        {safeSrc ? (
           <>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img 
-              src={src}
-              alt={label || "App screen"} 
-              className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
-            />
+            <div className="relative w-full h-full">
+              <img
+                src={safeSrc}
+                alt={label || "App screen"}
+                loading="eager"
+                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+              />
+            </div>
             {/* Zoom Icon Overlay */}
             <div className="absolute inset-0 bg-ink/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-10">
               <Maximize2 className="w-8 h-8 text-white/80 scale-75 group-hover:scale-100 transition-transform duration-300" />
@@ -79,6 +84,8 @@ export function WideFrame({ src, label, className, style, allImages = [] }: Fram
     }
   };
 
+  const safeSrc = src && src.trim() !== "" ? encodeURI(src) : undefined;
+
   return (
     <div 
       className={cn(
@@ -89,14 +96,16 @@ export function WideFrame({ src, label, className, style, allImages = [] }: Fram
       style={style}
       onClick={handleZoom}
     >
-      {src ? (
+      {safeSrc ? (
         <>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img 
-            src={src}
-            alt={label || "Presentation image"} 
-            className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700"
-          />
+            <div className="relative w-full h-full">
+              <img
+                src={safeSrc}
+                alt={label || "Presentation image"}
+                loading="eager"
+                className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700"
+              />
+            </div>
           {/* Zoom Icon Overlay */}
           <div className="absolute inset-0 bg-ink/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-10">
             <Maximize2 className="w-10 h-10 text-white/70 scale-90 group-hover:scale-110 transition-transform duration-300" />

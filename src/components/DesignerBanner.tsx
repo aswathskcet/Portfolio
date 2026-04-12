@@ -51,10 +51,10 @@ export default function DesignerBanner() {
           <div className="w-full h-full rounded-full" style={{ background: 'radial-gradient(circle, var(--blob1) 0%, transparent 70%)' }} />
         </motion.div>
 
-        {/* Teal Blob (Bottom-Left) */}
+        {/* Teal Blob (Bottom-Left) - Reduced opacity & shifted further left for better text visibility */}
         <motion.div 
           style={{ y: blob2Y }}
-          className="absolute -bottom-24 -left-20 w-[400px] h-[400px] rounded-full blur-3xl opacity-50"
+          className="absolute -bottom-24 -left-60 w-[400px] h-[400px] rounded-full blur-3xl opacity-15"
         >
           <div className="w-full h-full rounded-full" style={{ background: 'radial-gradient(circle, var(--blob2) 0%, transparent 70%)' }} />
         </motion.div>
@@ -115,9 +115,9 @@ export default function DesignerBanner() {
           </div>
 
           {/* Skills Ticker */}
-          <div className="relative w-full md:w-[130%] -ml-[5%] md:-ml-0 mt-4 overflow-hidden mask-fade-edges">
+          <div className="relative w-full md:w-[130%] mt-4 overflow-hidden mask-fade-edges">
             <motion.div 
-              className="flex gap-3 py-1"
+              className="flex gap-3 py-1 pl-20 md:pl-32"
               initial={{ x: 0 }}
               animate={{ x: "-50%" }}
               transition={{ repeat: Infinity, ease: "linear", duration: 40 }}
@@ -166,7 +166,7 @@ export default function DesignerBanner() {
 
       <style jsx>{`
         .mask-fade-edges {
-          mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+          mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
         }
       `}</style>
     </div>

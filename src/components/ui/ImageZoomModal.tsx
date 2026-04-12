@@ -3,6 +3,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useCallback } from "react";
+// Use native <img> to avoid Next/Image issues for modal zoom
 
 interface ImageInfo {
   src: string;
@@ -26,12 +27,14 @@ export function ImageZoomModal({
   allImages, 
   onNavigate 
 }: ImageZoomModalProps) {
-  const currentIndex = allImages.findIndex(img => img.src === image);
+  const safeAll = allImages.map((a) => ({ ...a, src: a.src && a.src.trim() !== "" ? encodeURI(a.src) : a.src }));
+  const safeImage = image && image.trim() !== "" ? encodeURI(image) : null;
+  const currentIndex = safeAll.findIndex(img => img.src === safeImage);
 
   const navigate = useCallback((direction: number) => {
-    const nextIndex = (currentIndex + direction + allImages.length) % allImages.length;
-    onNavigate(allImages[nextIndex].src, allImages[nextIndex].name);
-  }, [currentIndex, allImages, onNavigate]);
+    const nextIndex = (currentIndex + direction + safeAll.length) % safeAll.length;
+    onNavigate(safeAll[nextIndex].src || "", safeAll[nextIndex].name);
+  }, [currentIndex, safeAll, onNavigate]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -89,11 +92,15 @@ export function ImageZoomModal({
             className="relative max-w-full max-h-full flex flex-col items-center gap-6"
             onClick={(e) => e.stopPropagation()}
           >
-            <img 
-              src={image} 
-              alt={name} 
-              className="max-w-full max-h-[85vh] object-contain shadow-2xl rounded-sm"
-            />
+              <div className="relative max-w-full max-h-[85vh] w-auto">
+                {safeImage ? (
+                  <img
+                    src={safeImage}
+                    alt={name}
+                    className="object-contain shadow-2xl rounded-sm max-h-[85vh]"
+                  />
+                ) : null}
+              </div>
             <div className="text-white text-center">
               <span className="text-[13px] font-medium tracking-wide uppercase opacity-80">{name}</span>
               {allImages.length > 1 && (

@@ -1,11 +1,13 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useLayoutEffect, useState } from "react";
 import { motion, useSpring, useMotionValue } from "framer-motion";
 
 export default function CustomCursor() {
   const [cursorType, setCursorType] = useState<"default" | "hover" | "view">("default");
-  const [isDesktop, setIsDesktop] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(typeof window !== "undefined" && window.matchMedia("(pointer: fine)").matches);
+  const [mounted, setMounted] = useState(false);
+  const [visible, setVisible] = useState(false);
   
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
@@ -14,12 +16,14 @@ export default function CustomCursor() {
   const ringX = useSpring(mouseX, springConfig);
   const ringY = useSpring(mouseY, springConfig);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    setMounted(true);
     setIsDesktop(window.matchMedia("(pointer: fine)").matches);
 
     const moveMouse = (e: MouseEvent) => {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
+      setVisible(true);
     };
 
     const handleHover = (e: MouseEvent) => {
@@ -46,7 +50,7 @@ export default function CustomCursor() {
     };
   }, [mouseX, mouseY]);
 
-  if (!isDesktop) return null;
+  if (!mounted || !isDesktop) return null;
 
   return (
     <>
@@ -58,7 +62,9 @@ export default function CustomCursor() {
           y: mouseY, 
           translateX: "-50%", 
           translateY: "-50%",
-          backgroundColor: 'var(--accent)'
+          backgroundColor: 'var(--accent)',
+          opacity: visible ? 1 : 0,
+          transition: 'opacity 0.3s'
         }}
         animate={{
           scale: cursorType === "default" ? 1 : 0,
@@ -75,7 +81,9 @@ export default function CustomCursor() {
           y: ringY, 
           translateX: "-50%", 
           translateY: "-50%",
-          borderColor: 'var(--accent)'
+          borderColor: 'var(--accent)',
+          opacity: visible ? 1 : 0,
+          transition: 'opacity 0.3s'
         }}
         animate={{
           width: cursorType === "view" ? 64 : cursorType === "hover" ? 80 : 32,

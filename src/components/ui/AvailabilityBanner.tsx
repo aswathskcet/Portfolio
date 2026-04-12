@@ -1,7 +1,5 @@
 "use client";
 
-import { SITE_META } from "@/data/portfolio";
-
 export function AvailabilityBanner() {
   return (
     <section className="relative w-full h-[56px] overflow-hidden flex items-center justify-center">
@@ -33,10 +31,10 @@ export function AvailabilityBanner() {
         </p>
 
         <a 
-          href={`mailto:${SITE_META.email}`}
-          className="text-[13px] font-bold text-accent hover:opacity-80 transition-opacity ml-2"
+          href="https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox?compose=new"
+          className="inline-flex items-center justify-center px-8 py-3 text-sm font-semibold text-surface bg-ink rounded-full transition-transform active:scale-95 shadow-lg hover:shadow-ink/20"
         >
-          Get in touch →
+          Hire me
         </a>
       </div>
     </section>
